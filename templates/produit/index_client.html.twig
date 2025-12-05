@@ -1,0 +1,296 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos Produits - Boutique{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div style= "font-size: 20px;" class="col-12">
+
+        {% if is_granted('ROLE_ADMIN') %}
+        <a style="float: right; margin-top:-50px; background: linear-gradient(135deg, #ffffffc1, #f700efb8) ! important; color: black !important; border-radius: 8px; padding: 10px 20px; text-decoration: none;" href="{{ path('app_produit_new') }}" class="btn btn-success mb-3">
+            <i class="bi bi-plus-lg"></i> Ajouter produit
+        </a>
+        {% endif %}
+
+        <img src="{{ asset('img/background.jpg') }}" alt="Bannière" class="hero-image" style="border-radius: 8px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        ">
+            <p class="text-center text-muted" style="font-size: 20px; color: white !important;">Découvrez notre sélection de matériel informatique</p>
+        </div>
+        <div class="col-12 mb-4">
+        <ul class="nav nav-pills justify-content-center" id="categoryFilter">
+  <li class="nav-item"><a class="nav-link active" href="#" data-category="tous">Tous</a></li>
+  <li class="nav-item"><a class="nav-link" href="#" data-category="Carte graphique">Carte graphique</a></li>
+  <li class="nav-item"><a class="nav-link" href="#" data-category="Carte mère">Carte mère</a></li>
+  <li class="nav-item"><a class="nav-link" href="#" data-category="Processeur">Processeur</a></li>
+  <li class="nav-item"><a class="nav-link" href="#" data-category="Mémoire RAM">Mémoire RAM</a></li>
+  <li class="nav-item"><a class="nav-link" href="#" data-category="Disque dur">Disque dur</a></li>
+  <li class="nav-item"><a class="nav-link" href="#" data-category="Alimentation">Alimentation</a></li>
+  <li class="nav-item"><a class="nav-link" href="#" data-category="Boîtier">Boîtier</a></li>
+</ul>
+        </div>
+    </div>
+
+    <div class="row g-4" id="productsContainer">
+        {% for produit in produits %}
+        <div class="col-md-6 col-lg-4 product-item" data-category="{{ produit.categorie }}">
+            <div class="card h-100 shadow-sm product-card">
+                {% if produit.imageName %}
+                    <div style="height: 250px; border-radius: 12px 12px 0 0; background: linear-gradient(135deg, rgba(0, 180, 255, 0.4) 0%, rgba(255, 0, 150, 0.4) 100%); display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                        <img src="{{ vich_uploader_asset(produit, 'imageFile') }}" class="card-img-top" alt="{{ produit.nom }}" style="max-height: 100%; max-width: 100%; object-fit: contain; display: block;">
+                    </div>
+                {% else %}
+                    <div class="card-img-top bg-gradient d-flex align-items-center justify-content-center" style="height: 250px; background: linear-gradient(135deg, rgba(0, 180, 255, 0.6) 0%, rgba(255, 0, 150, 0.6) 100%); border-radius: 12px 12px 0 0;">
+                        <div class="text-white text-center">
+                            <i class="bi bi-laptop fs-1"></i>
+                            <p class="mt-2 mb-0 fw-bold">{{ produit.modele }}</p>
+                       </div>
+                    </div>
+                {% endif %}
+                
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-2">
+                        <span class="badge custom-badge-category">{{ produit.categorie }}</span>
+                        {% if produit.stock %}
+                            <span class="badge custom-badge-success">En stock</span>
+                        {% else %}
+                            <span class="badge custom-badge-danger">Rupture</span>
+                        {% endif %}
+                    </div>
+                    
+                    <h5 class="card-title fw-bold text-white">{{ produit.nom }}</h5>
+                    <p class="card-text text-white small flex-grow-1">{{ produit.description }}</p>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="h4 mb-0 fw-bold" style="color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);">{{ produit.prix }} €</span>
+                        {% if produit.stock %}
+                            <a href="{{ path('app_panier_add', {'id': produit.id}) }}" class="btn custom-btn-primary btn-sm">
+                                <i class="bi bi-cart-plus"></i> Ajouter au panier
+                            </a>
+                        {% else %}
+                            <button class="btn custom-btn-secondary btn-sm" disabled>Indisponible</button>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-transparent border-top-0">
+                    <a href="{{ path('app_produit_show', {'id': produit.id}) }}" class="custom-link small">
+                        Voir les détails <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="bi bi-info-circle me-2"></i>
+                Aucun produit disponible pour le moment
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+body {
+    background: transparent !important;
+}
+
+.container {
+    background: transparent !important;
+}
+
+.product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    border-radius: 12px;
+    /* Dégradé harmonisé avec l'image de fond (bleu cyan → rose magenta) */
+    background: linear-gradient(135deg, rgba(0, 180, 255, 0.65) 0%, rgba(255, 0, 150, 0.65) 100%) !important;
+    backdrop-filter: blur(10px);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(255, 0, 150, 0.4) !important;
+    background: linear-gradient(135deg, rgba(0, 200, 255, 0.75) 0%, rgba(255, 0, 180, 0.75) 100%) !important;
+}
+
+.card-body {
+    background: transparent !important;
+}
+
+.card-footer {
+    background: transparent !important;
+}
+
+.card-img-top i {
+    font-size: 4rem;
+}
+
+.card-img-top {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.65rem;
+}
+
+/* Badges personnalisés */
+.custom-badge-category {
+    background: linear-gradient(135deg, #00b4ff 0%, #ff0096 100%);
+    color: white;
+}
+
+.custom-badge-success {
+    background: linear-gradient(135deg, #ff0096 0%, #ff6b00 100%);
+    color: white;
+    font-weight: bold;
+}
+
+.custom-badge-danger {
+    background: linear-gradient(135deg, #ff0096 0%, #ff6b00 100%);
+    color: white;
+}
+
+/* Boutons personnalisés */
+.custom-btn-primary {
+    background: linear-gradient(135deg, #00b4ff 0%, #ff0096 100%);
+    border: none;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-btn-primary:hover {
+    background: linear-gradient(135deg, #ff0096 0%, #00b4ff 100%);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 0, 150, 0.5);
+    color: white;
+}
+
+.custom-btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* Lien personnalisé */
+.custom-link {
+    color: #00b4ff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.custom-link:hover {
+    color: #ff0096;
+    text-decoration: none;
+}
+
+/* Animation de filtrage */
+.product-item {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.product-item.hidden {
+    display: none;
+}
+
+/* Style des catégories */
+#categoryFilter {
+    gap: 0.3rem;
+}
+
+#categoryFilter .nav-link {
+    background: linear-gradient(135deg, rgba(0, 128, 255, 0.8), rgba(247, 0, 124, 0.7));
+    border: 2px solid transparent;
+}
+/* Style des catégories */
+#categoryFilter {
+    gap: 0.5rem;
+}
+
+#categoryFilter .nav-item {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#categoryFilter .nav-link {
+    background: linear-gradient(135deg, rgba(9, 177, 255, 0.92), rgba(247, 0, 124, 0.7)) !important;
+    color: #ffffffff !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+    border: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+#categoryFilter .nav-link:hover {
+    background: rgba(0, 180, 255, 0.2) !important;
+    color: #000000 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+#categoryFilter .nav-link.active {
+    background: linear-gradient(135deg, #00b4ff, #ff0096) !important;
+    color: white !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Animation de filtrage */
+.product-item {
+    transition: opacity 0.3s ease;
+}
+
+.product-item.hidden {
+    display: none;
+}
+</style>
+
+<script>
+document.addEventListener('turbo:load', function() {
+    const categoryLinks = document.querySelectorAll('#categoryFilter .nav-link');
+    const productItems = document.querySelectorAll('.product-item');
+    
+    categoryLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Retirer la classe active de tous les liens
+            categoryLinks.forEach(l => l.classList.remove('active'));
+            
+            // Ajouter la classe active au lien cliqué
+            this.classList.add('active');
+            
+            const selectedCategory = this.getAttribute('data-category');
+            
+            // Filtrer les produits
+            productItems.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                
+                if (selectedCategory === 'tous' || itemCategory === selectedCategory) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

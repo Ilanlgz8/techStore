@@ -1,0 +1,141 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commandes{% endblock %}
+
+{% block body %}
+    <img src="{{ asset('img/background.jpg') }}" alt="Bannière" class="hero-image" style="border-radius: 8px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: -1;
+        overflow: hidden;
+    ">
+    <div class="panier-page">
+    <h1 style="text-align: center; margin-top: 30px; position: relative; z-index: 2; color: #ffffffff;">Mon Panier</h1>
+    <form method="post" action="{{ path('app_panier_remove_multiple') }}" style="position: relative; z-index: 2;">
+        <div class="panier-container" style="background: rgba(255, 255, 255, 0.6); border-radius: 15px; padding: 20px; margin: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+        {% if produitsPanier is not empty %}
+            <div class="text-start mb-4" style="margin-left: 20px;">
+                <a href="{{ path('app_produit_index') }}" class="btn btn-primary">
+                    <i class="bi bi-arrow-left"></i> Retour
+                </a>
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Supprimer les produits sélectionnés ?');">
+                    <i class="bi bi-trash"></i> Supprimer la sélection
+                </button>
+            </div>
+            <div class="text-end mb-4; " style="margin-right: 2px; margin-top: -72px; margin-bottom: 10px;">
+                <a data-turbo="false" href="{{ path('app_commandes_valider') }}" class="btn btn-success btn-lg">
+                    <i class="bi bi-credit-card"></i> Payer {{ totalGeneral }} €
+                </a>
+            </div>
+        {% else %}
+            <div class="text-center mb-4">
+                <a href="{{ path('app_produit_index') }}" class="btn btn-primary">
+                    <i class="bi bi-arrow-left"></i> Retour à la boutique
+                </a>
+            </div>
+        {% endif %}
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">
+                        <input type="checkbox" onclick="document.querySelectorAll('.product-checkbox').forEach(cb => cb.checked = this.checked);">
+                    </th>
+                    <th>Produit</th>
+                    <th>Quantité</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for produitPanier in produitsPanier %}
+                <tr>
+                    <td>
+                        <input type="checkbox" class="product-checkbox" name="ids[]" value="{{ produitPanier.panierItemId }}">
+                    </td>
+                    <td>{{ produitPanier.produit.nom }}</td>
+                    <td>{{ produitPanier.quantite }}</td>
+                    <td>{{ produitPanier.produit.prix * produitPanier.quantite }} €</td>
+                    <td>
+                        <a href="{{ path('app_panier_remove', {'id': produitPanier.panierItemId}) }}" class="btn btn-danger btn-sm" onclick="return confirm('Supprimer ce produit ?');">
+                            <i class="bi bi-trash"></i> Supprimer
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucune commande dans le panier</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </form>
+    </div>
+
+    <style>
+        body {
+            background: transparent !important;
+        }
+        
+        .container {
+            background: transparent !important;
+        }
+        
+        .panier-page {
+            background: transparent !important;
+        }
+        
+        .panier-page::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .panier-page > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .panier-container {
+            background: rgba(255, 255, 255, 0.7) !important;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .table {
+            background: rgba(255, 255, 255, 0.55) !important;
+            margin-bottom: 0;
+        }
+        .table thead {
+            background: linear-gradient(135deg, #00b4ff, #ff0096) !important;
+        }
+        .table thead th {
+            color: white !important;
+            font-weight: 600 !important;
+            background: transparent !important;
+        }
+        .table thead tr {
+            background: transparent !important;
+        }
+        .table tbody {
+            background: rgba(255, 255, 255, 0.65) !important;
+        }
+        .table tbody td {
+            color: #000000 !important;
+        }
+    </style>
+{% endblock %}
+    

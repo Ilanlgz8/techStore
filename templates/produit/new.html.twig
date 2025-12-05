@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Produit{% endblock %}
+
+{% block body %}
+    <h1>Créer nouveau Produit</h1>
+
+    {{ include('produit/_form.html.twig') }}
+
+    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+        <a href="{{ path('app_produit_index') }}" class="btn">Retour à la liste</a>
+    </div>
+{% endblock %}

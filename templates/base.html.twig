@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <style>
+            html {
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                margin: 0;
+                padding: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+            .site-footer {
+                margin-top: auto !important;
+            }
+        </style>
+    {% block stylesheets %}
+    {% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}{{ importmap(['app', 'styles/app.css']) }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ path('app_home') }}" style="color:white !important; font-family:verdana, sans-serif;">
+      <img src="{{ asset('img/logotechstore3.png') }}" alt="Logo" style="height: 60px; width: auto; margin-right: 10px; margin-left: -10px; background: white; border-radius: 30px; padding: 5px;">
+
+     
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto" style="gap: 2rem;">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{{ path('app_home') }}">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ path('app_produit_index') }}">Produits</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ path('app_commandes_index') }}">Panier</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto" style="margin-right: 1rem;">
+        <li class="nav-item dropdown">
+          {% if not app.user %}
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Se connecter
+            </a>
+          {% else %}
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle" style="color: white; font-size: 1.2rem; margin-right: 0.5rem;"></i>{{ app.user.prenom }}
+            </a>
+          {% endif %}
+          <ul class="dropdown-menu dropdown-menu-end" style="right: 0; left: auto; transform: translateX(-30px);">
+            {% if not app.user %}
+              <li><a class="dropdown-item" href="{{ path('app_login') }}">Se connecter</a></li>
+              <li><a class="dropdown-item" href="{{ path('app_register') }}">S'inscrire</a></li>
+            {% else %}
+              <li><a class="dropdown-item" href="{{ path('app_commandes_index_commande') }}">Mes commandes</a></li>
+              <li><a class="dropdown-item" href="{{ path('app_logout') }}">Se déconnecter</a></li>
+            {% endif %}
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+        {% block body %}{% endblock %}
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tech Store</h3>
+                    <p>Votre boutique de matériel informatique de confiance</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                        <li><a href="{{ path('app_produit_index') }}">Produits</a></li>
+                        <li><a href="{{ path('app_commandes_index') }}">Panier</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: contact@techstore.com</li>
+                        <li>Tél: 02 23 45 67 89</li>
+                        <li>Adresse: 123 Rue Tech, Furiani</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ 'now'|date('Y') }} Tech Store. Tous droits réservés.</p>
+            </div>
+        </footer>
+    </body>
+</html>

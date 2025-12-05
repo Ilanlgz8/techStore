@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Commandes{% endblock %}
+
+{% block body %}
+    <h1>Créer nouvelle Commandes</h1>
+
+    {{ include('commandes/_form.html.twig') }}
+
+    <a href="{{ path('app_commandes_index') }}">Retour à la liste</a>
+{% endblock %}

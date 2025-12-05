@@ -1,0 +1,1 @@
+.action-group{border-width:1px;border-color:var(--color-misc-border);background-color:var(--color-surface-high);padding-left:1rem;padding-right:1rem}.action-group:first-child{border-top-left-radius:10px;border-top-right-radius:10px}.action-group:last-child{border-bottom-right-radius:10px;border-bottom-left-radius:10px}.action-group+.action-group{border-top-width:0px}

@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - E-commerce{% endblock %}
+
+{% block body %}
+    <!-- Image en arrière-plan fixe -->
+    <div class="hero-image">
+        <img src="{{ asset('img/home6.jpg') }}" alt="Accueil">
+    </div>
+
+    <!-- Contenu par-dessus l'image -->
+    <div class="hero-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <div class="hero-box">
+                        <h1 class="display-4 fw-bold text-white">Bienvenue chez Tech Store</h1>
+                        <p class="lead text-white">Votre boutique en ligne de matériel informatique</p>
+                        <a href="{{ path('app_produit_index') }}" class="btn btn-primary btn-lg mt-3">
+                            <i class="bi bi-shop"></i> Voir nos produits
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenu supplémentaire en dessous -->
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-12 text-center">
+            
+            </div>
+        </div>
+    </div>
+
+    <style>
+
+    body {
+        background: transparent !important;
+        min-height: 100vh;
+        position: relative;
+    }
+        /* Image en arrière-plan fixe */
+        .hero-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        /* Overlay qui couvre toute la page */
+        .hero-image::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(25, 25, 244, 0.75) 0%, rgba(45, 26, 77, 0.74) 25%, rgba(26, 61, 77, 0.68) 50%, rgba(77, 26, 61, 0.72) 75%, rgba(26, 26, 61, 0.67) 100%);
+            z-index: 1;
+        }
+        
+        /* Contenu par-dessus l'image */
+        .hero-content {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-content h1,
+        .hero-content p {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .site-footer {
+            margin-top: 0 !important;
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+    
+{% endblock %}

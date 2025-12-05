@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Commandes{% endblock %}
+
+{% block body %}
+    <div class="container my-5">
+        <h1 style="text-align: center; margin-bottom: 30px;">Mes Commandes</h1>
+        
+        {% if commande is empty %}
+            <div class="alert alert-info text-center">
+                <i class="bi bi-info-circle me-2"></i>
+                Vous n'avez pas encore passé de commande.
+            </div>
+            <div class="text-center mt-4">
+                <a href="{{ path('app_produit_index') }}" class="btn btn-primary">
+                    <i class="bi bi-shop"></i> Voir nos produits
+                </a>
+            </div>
+        {% else %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>N° Commande</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for cmd in commande %}
+                    <tr>
+                        <td>n°{{ cmd.id }}</td>
+                        <td>{{ cmd.dateCommande|date('d/m/Y H:i') }}</td>
+                        <td>{{ cmd.total }} €</td>
+                        <td>
+                            {% if cmd.statut == 'en_attente' %}
+                                <span class="badge bg-warning">En attente</span>
+                            {% elseif cmd.statut == 'validee' %}
+                                <span class="badge bg-success">Validée</span>
+                            {% elseif cmd.statut == 'expediee' %}
+                                <span class="badge bg-info">Expédiée</span>
+                            {% elseif cmd.statut == 'livree' %}
+                                <span class="badge bg-primary">Livrée</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ cmd.statut }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <a href="{{ path('app_commandes_show', {'id': cmd.id}) }}" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-eye"></i> Détails
+                                </a>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            
+            <div class="text-center mt-4">
+                <a href="{{ path('app_produit_index') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Retour à la boutique
+                </a>
+                <a href="{{ path('app_commandes_index') }}" class="btn btn-primary">
+                    <i class="bi bi-cart"></i> Mon panier
+                </a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

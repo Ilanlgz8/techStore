@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit LigneCommande{% endblock %}
+
+{% block body %}
+    <h1>Modifier une LigneCommande</h1>
+
+    {{ include('ligne_commande/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    <a href="{{ path('app_ligne_commande_index') }}">Retour à la liste</a>
+
+    {{ include('ligne_commande/_delete_form.html.twig') }}
+{% endblock %}

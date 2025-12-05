@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produits{% endblock %}
+
+{% block body %}
+    <h1>Produits</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Modele</th>
+                <th>Prix</th>
+                <th>Stock</th>
+                <th>Categorie</th>
+                <th>Image</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+        {% for produit in produits %}
+            <tr>
+                <td>{{ produit.id }}</td>
+                <td>{{ produit.nom }}</td>
+                <td>{{ produit.description }}</td>
+                <td>{{ produit.modele }}</td>
+                <td>{{ produit.prix }}</td>
+                <td>{{ produit.stock ? 'Oui' : 'Non' }}</td>
+                <td>{{ produit.categorie }}</td>
+                <td><img src="{{ vich_uploader_asset(produit, 'imageFile') }}" alt="{{ produit.nom }}" style="max-width: 100px; max-height: 100px;"></td>
+
+                <td>
+                    <a href="{{ path('app_produit_show', {'id': produit.id}) }}">Voir</a>
+                    <a href="{{ path('app_produit_edit', {'id': produit.id}) }}">modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">Aucune donnée enregistrée</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_produit_new') }}">Créer produit</a>
+{% endblock %}

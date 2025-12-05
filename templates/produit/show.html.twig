@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produit{% endblock %}
+
+{% block body %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Produit</h1>
+        
+       {% if is_granted('ROLE_ADMIN') %}
+        <div>
+            {{ include('produit/_delete_form.html.twig') }}
+        </div>
+
+       {% endif %}
+    </div>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ produit.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ produit.nom }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ produit.description }}</td>
+            </tr>
+            <tr>
+                <th>Modele</th>
+                <td>{{ produit.modele }}</td>
+            </tr>
+            <tr>
+                <th>Prix</th>
+                <td>{{ produit.prix }}</td>
+            </tr>
+            <tr>
+                <th>Stock</th>
+                <td>{{ produit.stock ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Categorie</th>
+                <td>{{ produit.categorie }}</td>
+            </tr>
+            <tr>
+                <th>Image</th>
+                <td><img src="{{ vich_uploader_asset(produit, 'imageFile') }}" alt="{{ produit.nom }}" style="max-width: 100px; max-height: 100px;"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 1rem;">
+        <a href="{{ path('app_produit_index') }}" class="btn" style="margin-left:640px;">Retour</a>
+        {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('app_produit_edit', {'id': produit.id}) }}" class="btn">Modifier</a>
+        {% endif %}
+    </div>
+{% endblock %}
